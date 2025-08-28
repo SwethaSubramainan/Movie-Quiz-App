@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Trivia Quiz 🎬</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Header / Live Score -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎞️</div>
+        <div>
+          <h1 class="app-title">Movie Trivia</h1>
+          <p class="tag">Film facts • Actors • Directors • Dialogues</p>
+        </div>
+      </div>
+      <div class="live-score" id="liveScore">Score: 0</div>
+    </header>
+
+    <!-- Login / Intro Screen -->
+    <section class="screen screen--login" id="loginScreen">
+      <div class="card login-card">
+        <h2>Welcome to Movie Trivia</h2>
+        <p>Enter your details to start the cinematic challenge 🎬✨</p>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="input-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required minlength="1"/>
+          </div>
+          <div class="input-row">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="6" max="120" placeholder="Your age" required/>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Start Quiz</button>
+            <button type="button" class="btn btn-ghost" id="demoBtn">Try Demo User</button>
+          </div>
+        </form>
+      </div>
+      <div class="bg-cinematic" aria-hidden="true"></div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="screen screen--quiz hidden" id="quizScreen" aria-hidden="true">
+      <div class="question-wrap card">
+        <div class="question-meta">
+          <div class="q-index" id="qIndex">Question 1 / 8</div>
+          <div class="q-category" id="qCategory">Movies</div>
+        </div>
+
+        <h2 class="question-text" id="qText">Question text</h2>
+
+        <form id="answersForm" class="answers">
+          <!-- radio options inserted by JS -->
+        </form>
+
+        <div class="controls">
+          <button id="skipBtn" class="btn btn-ghost">Skip</button>
+          <button id="nextBtn" class="btn btn-primary" disabled>Next</button>
+        </div>
+      </div>
+      <aside class="sidebar card">
+        <div class="player-info">
+          <p id="playerName">Name: —</p>
+          <p id="playerAge">Age: —</p>
+        </div>
+        <div class="progress">
+          <label>Progress</label>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Final Screen -->
+    <section class="screen screen--final hidden" id="finalScreen" aria-hidden="true">
+      <div class="card final-card">
+        <h2 id="finalTitle">Time's up!</h2>
+        <p id="finalMsg">Your cinematic journey is complete.</p>
+
+        <div class="final-stats">
+          <p><strong>Name:</strong> <span id="finalName"></span></p>
+          <p><strong>Age:</strong> <span id="finalAge"></span></p>
+          <p><strong>Score:</strong> <span id="finalScore"></span> / <span id="totalQ"></span></p>
+        </div>
+
+        <div class="final-actions">
+          <button id="restartBtn" class="btn btn-primary">Restart Quiz</button>
+          <button id="reviewBtn" class="btn btn-ghost">Play Again (Shuffle)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlays & Animations -->
+  <div id="overlay" class="overlay hidden" aria-hidden="true">
+    <div id="overlayContent" class="overlay-content"></div>
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
